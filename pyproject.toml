@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "finggu-websense"
+version = "1.0.0"
+description = "Give your AI agent a brain that reads the entire internet — free, open, unstoppable."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Sudarshan Jadhav", email = "hello@finggu.com" }
+]
+keywords = [
+    "ai-agent", "mcp", "web-scraping", "llm-tools", "twitter",
+    "reddit", "youtube", "github", "rss", "finggu", "free-api",
+    "agent-infrastructure", "india", "yt-dlp"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "feedparser>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+    "black",
+    "ruff",
+]
+
+[project.urls]
+Homepage = "https://finggu.com"
+Repository = "https://github.com/sudarshanpjadhav/finggu-websense"
+Issues = "https://github.com/sudarshanpjadhav/finggu-websense/issues"
+
+[project.scripts]
+finggu-websense = "finggu_websense.cli:finggu_main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["finggu_websense*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
